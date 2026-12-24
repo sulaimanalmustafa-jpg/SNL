@@ -1,0 +1,19 @@
+name: build
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --upgrade pyinstaller
+      - run: pyinstaller --onefile --noconsole --uac-admin --name SNL-Rivals SNL-Rivals.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SNL-Rivals
+          path: dist/SNL-Rivals.exe
